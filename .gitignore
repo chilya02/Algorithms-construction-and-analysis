@@ -1,0 +1,8 @@
+*.DS_Store
+*.aux
+*.log
+*.synctex.gz
+*.toc
+*.out
+*.idx
+LaTex/*.pdf
