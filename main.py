@@ -1,15 +1,19 @@
-DEV = True
+import time 
+
+
+DEV = False
+TIME = False
 
 
 def get_smallest_divisor(n: int) -> int:
     if (n % 2 == 0):
-        return 2;
-    i = 3; 
+        return 2
+    i = 3
     while(i * i <= n):
         if (n % i == 0):
-            return i;
-        i += 2;
-    return n;
+            return i
+        i += 2
+    return n
 
 
 def get_mask(size: int, column: int):
@@ -97,6 +101,8 @@ def get_best_board_squaring(size: int):
                 best_res = stack[:]
 
         elif cur_count >= min_count:
+            params = stack.pop()
+            replace_square(board, *params)
             while stack:
                 params = stack.pop()
                 replace_square(board, *params)
@@ -112,7 +118,7 @@ def get_best_board_squaring(size: int):
             stack.append((*first_empty, max_square_size))
             replace_square(board, *first_empty, max_square_size)
         
-        elif stack:
+        else:
             row, column, size = stack.pop()
             while stack and size > 1:
                 row, column, size = stack.pop()
@@ -167,9 +173,13 @@ def print_res(res: list[tuple[int, int, int]]) -> None:
 
 
 def main():
-    n = 7 #int(input())
+    start = time.time()
+    n = 37**2 #int(input())
     res = get_squaring(n)
     print_res(res)
+
+    if TIME:
+        print(f"Время работы: {time.time() - start}")
 
 if __name__ == "__main__":
     main()
